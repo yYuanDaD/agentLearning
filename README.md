@@ -18,3 +18,11 @@
 ## Knowledge
 1. System prompt是最高优先级，可以规定agent扮演的角色，并且限定输出格式。
 2. temperature低的时候，回答固定而死板；temperature高的时候，回答更具有开放性（权重低的预测更有可能被采纳），可能更适合文学创作。
+
+> Day 03
+
+## Knowledge
+1. streaming能够使得agent一边接受信息，一边执行决策。streaming类似于将回答一个token一个token吐出来的感觉。
+2. 当llm的输出包含stop sequence时，立刻停止输出。
+3. 可以利用assistant message和stop sequence使llm的输出格式化。比如说加入` ```json `的assistance message与` ``` `的stop sequence，可以使得llm输出json格式且没有多余内容。当然，也必须有一个比较好的system prompt.
+4. ai利用工具的逻辑：先对问题进行处理，判断有没有什么地方需要用到工具；接着调用工具，再将结果再发送回llm

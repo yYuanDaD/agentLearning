@@ -20,8 +20,9 @@ messages = [
 # 3. 调用 Claude
 response = client.messages.create(
     model="claude-sonnet-4-20250514",
-    max_tokens=512,
-    messages=messages
+    max_tokens=100,
+    messages=messages,
+    stop_sequence = ["##"]
 )
 
 # 4. 取出返回文本
