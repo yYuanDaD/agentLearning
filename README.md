@@ -39,6 +39,6 @@
 
 > Day 05
 1. 要注意判断“需不需要使用工具”
-
-
+2. 需要用一个JSON schema来描述tool function https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview
+3. 流程：用户发问题以及tool schema->model发送ToolUseBlock向服务器请求使用工具->服务器发送包含ToolResult的user消息块->model向用户发送包含回答的textBlock
 
