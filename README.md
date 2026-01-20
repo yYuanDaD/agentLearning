@@ -38,7 +38,15 @@
 6. 生成数据记得使用haiku，省钱
 
 > Day 05
+
+## Knowledge
 1. 要注意判断“需不需要使用工具”
 2. 需要用一个JSON schema来描述tool function https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview
 3. 流程：用户发问题以及tool schema->model发送ToolUseBlock向服务器请求使用工具->服务器发送包含ToolResult的user消息块->model向用户发送包含回答的textBlock
 
+> Day 06
+
+## Knowledge
+1. assistant message中可能有多个ToolUseBlock
+2. Batch Tool可以使得agent同时发送多个并行的ToolUseBlock(其实就是将多个block合并成一个大block然后依次执行其中的tool)
+3. 可以通过tool_chocie指定agent使用什么工具
