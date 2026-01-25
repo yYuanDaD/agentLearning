@@ -50,3 +50,11 @@
 1. assistant message中可能有多个ToolUseBlock
 2. Batch Tool可以使得agent同时发送多个并行的ToolUseBlock(其实就是将多个block合并成一个大block然后依次执行其中的tool)
 3. 可以通过tool_chocie指定agent使用什么工具
+4. 对于tools的streaming功能，需要关注top key-value pairs:比如说{"A": xx, "B": {"a": xx, "b": xx}}这里A和B都是top,在streaming的时候api会进行JSON validation，也就是等待一个top key-value pair完整出现后才会发送回服务器，但这会造成一些不想看到的延迟（比如说server的某个工具只关注B的a，但是b很长，那么在b输出完成之前都不能获取到a的信息），因此可以开启**fine_grained**跳过JSON validation，让api每次捕获到若干组输出就立刻stream出来。但要注意的是，fine_grained下JSON很可能无效，因此要做好判断
+
+
+> Day 07
+
+## Knowledge
+1. 不同的claude模型有不同的文本编辑函数构架（schema），开发者需要根据这些schema自行创造相应的文本编辑工具，比如说打开文件、修改文件内容等
+2. web search功能也是类似，并且可以指定在某些特定的域名下进行搜索。
