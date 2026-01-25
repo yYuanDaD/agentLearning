@@ -58,3 +58,12 @@
 ## Knowledge
 1. 不同的claude模型有不同的文本编辑函数构架（schema），开发者需要根据这些schema自行创造相应的文本编辑工具，比如说打开文件、修改文件内容等
 2. web search功能也是类似，并且可以指定在某些特定的域名下进行搜索。
+
+> Day 08
+
+## Knowledge
+1. 可以在api中开启thinking模式，但也有可能会收到redacted_thinking，也就是将thinking的内容加密。这可能是为了安全考虑，或者是prompt内容不太对
+2. ImageBlock可以传本地图片（base64），也可以通过url访问在线图片
+3. 数个数要有好prompt：可以让llm用不同方法数（最后数出来一样），也可以给一个样例图片并且附上答案 
+4. 也可以将pdf用base64编码，变为document发给claude
+5. 可以加入citation，让claude的输出加入信息来源
