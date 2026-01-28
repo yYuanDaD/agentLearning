@@ -76,3 +76,11 @@
 2. 在一条request中，claude先处理tools，然后system prompt，接着是user/assistant message。在断点之前的消息将会被放入cache中，对于多个不同的断点，选择相同的前缀。（必须任何地方都一模一样！） 
 3. file api：允许用户提前上传文档，并获取一个文档ID，在后续请求中引用该文档。
 4. code execution是在一个无网络、隔离的docker中执行python代码。可能生成一个file id，可以用它来下载文件。 
+
+> Day10
+
+## Knowledge
+1. MCP server中有一些现成的tool schema和function，这些tools是由MCP而不是自己的服务器运行的。可以通过MCP client访问MCP server 
+2. @mcp.tool/prompt/resource: 装饰器定义MCP服务器。tool是工具，resource是静态或动态资源（动态资源可以将uri中的部分作为函数参数），prompt是预设，在这个cli项目中可以用/调用。参数要用Field来让AI理解如何调用工具，详细看例子。
+3. 可以有一个client来实际上与MCP server通信。mcp_server.py实际上就是在搭建服务器（内部资源：docs，注册的函数:fetch_doc等），与client用stdio进行通信
+4. 
