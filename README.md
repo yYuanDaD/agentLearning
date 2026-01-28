@@ -67,3 +67,12 @@
 3. 数个数要有好prompt：可以让llm用不同方法数（最后数出来一样），也可以给一个样例图片并且附上答案 
 4. 也可以将pdf用base64编码，变为document发给claude
 5. 可以加入citation，让claude的输出加入信息来源
+
+
+> Day 09
+
+## Knowledge
+1. prompt cache能够减少llm处理上下文的开销（对于上一条message，处理后结果放进cache中，无须再次处理）
+2. 在一条request中，claude先处理tools，然后system prompt，接着是user/assistant message。在断点之前的消息将会被放入cache中，对于多个不同的断点，选择相同的前缀。（必须任何地方都一模一样！） 
+3. file api：允许用户提前上传文档，并获取一个文档ID，在后续请求中引用该文档。
+4. code execution是在一个无网络、隔离的docker中执行python代码。可能生成一个file id，可以用它来下载文件。 
