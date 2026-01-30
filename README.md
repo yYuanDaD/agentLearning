@@ -81,6 +81,6 @@
 
 ## Knowledge
 1. MCP server中有一些现成的tool schema和function，这些tools是由MCP而不是自己的服务器运行的。可以通过MCP client访问MCP server 
-2. @mcp.tool/prompt/resource: 装饰器定义MCP服务器。tool是工具，resource是静态或动态资源（动态资源可以将uri中的部分作为函数参数），prompt是预设，在这个cli项目中可以用/调用。参数要用Field来让AI理解如何调用工具，详细看例子。
+2. @mcp.tool/prompt/resource: 装饰器定义MCP服务器。tool是工具，resource是静态或动态资源（动态资源可以将uri中的部分作为函数参数），prompt是预设，在这个cli项目中可以用/调用，其实就是方便调用一个现成的prompt。参数要用Field来让AI理解如何调用工具，详细看例子。
 3. 可以有一个client来实际上与MCP server通信。mcp_server.py实际上就是在搭建服务器（内部资源：docs，注册的函数:fetch_doc等），与client用stdio进行通信
-4. 
+4. MCP Client = 启动 Server + 封装通信协议，用简单的 Python 方法调用，就能和 MCP Server 交互，
