@@ -84,3 +84,15 @@
 2. @mcp.tool/prompt/resource: 装饰器定义MCP服务器。tool是工具，resource是静态或动态资源（动态资源可以将uri中的部分作为函数参数），prompt是预设，在这个cli项目中可以用/调用，其实就是方便调用一个现成的prompt。参数要用Field来让AI理解如何调用工具，详细看例子。
 3. 可以有一个client来实际上与MCP server通信。mcp_server.py实际上就是在搭建服务器（内部资源：docs，注册的函数:fetch_doc等），与client用stdio进行通信
 4. MCP Client = 启动 Server + 封装通信协议，用简单的 Python 方法调用，就能和 MCP Server 交互，
+
+> Day11
+
+## Knowledge
+1. RAG（Retrieval Augmented Generation）: 把file分为多个chunk喂给模型，这样对于复杂的文本，模型可以快速找到有相关消息的chunk，节约上下文开销。
+2. RAG划分文本的策略有很多，需要一个预处理chunk的步骤，也需要一些搜索机制来找到相对应的chunk，并且找出来的chunk可能没有所有模型需要的信息，甚至是让模型错误估计它的信息。
+3. 一些可能的chunk策略：
+   + 基于size，尝试均等划分一篇文章；每个chunk可以overlap一些额外的上下文来保证相关性
+   + 基于structure，如果文章是用markdown写的，那么通过##等可以很快分chunk
+   + 基于semantic，通过nlp，直接划分为有相关性的句子组。
+4. 可以通过voyage来生成embedding。这些embedding意味着chunk有什么信息。再将这些embedding组成向量数据库，通过寻找用户查询文本对应的embedding最近的distance得出结果chunk。结果chunk一般可以附上参考资料等帮助llm进行理解以便于生成答案。
+5. BM25工作流程：先将用户查询tokenize，然后在文档中搜索每个token的出现次数，然后将出现频率高的赋予低一点的importance。最后找到importance最高的chunk。这是一种替换vector database的方法
