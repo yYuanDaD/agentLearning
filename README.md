@@ -96,3 +96,10 @@
    + 基于semantic，通过nlp，直接划分为有相关性的句子组。
 4. 可以通过voyage来生成embedding。这些embedding意味着chunk有什么信息。再将这些embedding组成向量数据库，通过寻找用户查询文本对应的embedding最近的distance得出结果chunk。结果chunk一般可以附上参考资料等帮助llm进行理解以便于生成答案。
 5. BM25工作流程：先将用户查询tokenize，然后在文档中搜索每个token的出现次数，然后将出现频率高的赋予低一点的importance。最后找到importance最高的chunk。这是一种替换vector database的方法
+
+> Day12
+
+## Knowledge
+1. VectorDatabase和BM25函数有相似的接口，因此可以考虑用一个retriever来将二者的查询结果混在一起——Reciprocal Rank Fusion。简单来说就是将二者的rank混在一起进行计算算出一个score，再计算出一个final score
+2. rerank是指将输出的最相关chunk结果再喂给llm，通过适当的prompt，让llm再次辅助依据相关性排序。
+3. Contextual Retrieval: chunk源文档之后，让claude在每段chunk之间加入上下文来使得chunk更可读。如果源文档过大不能放进一个prompt中，可以对于靠后的chunk只提供部分靠前的chunk来作为生成contextual的线索
