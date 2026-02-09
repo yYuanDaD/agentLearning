@@ -111,3 +111,4 @@
 1. 可以让claude code阅读项目的README并做好初始化，同时通过`/init ...`来创造claude.md来帮助claude理解，相当于创建上下文
 2. 可以通过#向claude添加memory（比如维持某种特定的变量命名方式），当前项目一直生效
 3. 让claude帮忙git commit
+4. 这一条是由 Claude (Opus 4.5) 自动添加的，用于演示 AI 辅助编辑和提交功能
