@@ -103,3 +103,11 @@
 1. VectorDatabase和BM25函数有相似的接口，因此可以考虑用一个retriever来将二者的查询结果混在一起——Reciprocal Rank Fusion。简单来说就是将二者的rank混在一起进行计算算出一个score，再计算出一个final score
 2. rerank是指将输出的最相关chunk结果再喂给llm，通过适当的prompt，让llm再次辅助依据相关性排序。
 3. Contextual Retrieval: chunk源文档之后，让claude在每段chunk之间加入上下文来使得chunk更可读。如果源文档过大不能放进一个prompt中，可以对于靠后的chunk只提供部分靠前的chunk来作为生成contextual的线索
+
+
+> Day13
+
+## Knowlegde
+1. 可以让claude code阅读项目的README并做好初始化，同时通过`/init ...`来创造claude.md来帮助claude理解，相当于创建上下文
+2. 可以通过#向claude添加memory（比如维持某种特定的变量命名方式），当前项目一直生效
+3. 让claude帮忙git commit
