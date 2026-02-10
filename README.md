@@ -112,3 +112,7 @@
 2. 可以通过#向claude添加memory（比如维持某种特定的变量命名方式），当前项目一直生效
 3. 让claude帮忙git commit
 4. 这一条是由 Claude (Opus 4.5) 自动添加的，用于演示 AI 辅助编辑和提交功能
+5. 两种workflow: 
+    + 告诉需求，让claude计划一个solution（不写代码），再让claude进行implement
+    + 告诉需求，让claude创造一些新需求的测试样例（不写代码），再让claude来实现这些测试（挑选和需求相关的测试），让claude写代码直到来通过测试
+6. 可以类似git worktree的机制，用不同的claude code进行并行开发，将不同的更改merge之后commit

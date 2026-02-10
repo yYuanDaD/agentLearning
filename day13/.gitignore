@@ -14,3 +14,6 @@ wheels/
 .venv
 .pytest_cache
 app.egg-info
+
+.claude/*
+!.claude/commands
